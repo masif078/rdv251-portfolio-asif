@@ -1,24 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Asif's Portfolio</title>
+  <title>Contact - M. Asif</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header>
-    <nav aria-label="Main navigation">
+    <nav aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="contact.html">Contact</a>
     </nav>
+    <h1>Contact M. Asif</h1>
   </header>
 
   <main>
-    <h1>Contact Me</h1>
-    <p>You can find my work and connect with me on GitHub.</p>
-    <a href="https://github.com/masif078">Visit my GitHub profile</a>
+    <section>
+      <h2>Find Me Online</h2>
+      <ul>
+        <li>GitHub: <a href="https://github.com/masif078">@masif078</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact Form</h2>
+      <p>This form is for practice. Messages aren’t delivered yet.</p>
+
+      <form action="#" method="post">
+        <p>
+          <label for="name">Name</label><br>
+          <input id="name" name="name" type="text" required>
+        </p>
+
+        <p>
+          <label for="email">Email</label><br>
+          <input id="email" name="email" type="email" required>
+        </p>
+
+        <p>
+          <label for="message">Message</label><br>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </p>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
   </main>
+
+  <footer>
+    <p>© 2026 M. Asif</p>
+  </footer>
 </body>
 </html>
