@@ -132,6 +132,7 @@ button:focus-visible {
   outline: 3px solid #00665f;
   outline-offset: 3px;
 }
+
 /* Unit 4.2: Flexbox header and navigation */
 header {
   display: flex;
@@ -188,6 +189,7 @@ footer {
   justify-content: center;
 }
 
+/* Mobile layout and contact button */
 @media (max-width: 600px) {
   header {
     flex-direction: column;
@@ -198,5 +200,10 @@ footer {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin: 1rem auto;
+  }
+
+  form button {
+    width: 100%;
+    min-height: 44px;
   }
 }
