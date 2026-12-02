@@ -132,3 +132,71 @@ button:focus-visible {
   outline: 3px solid #00665f;
   outline-offset: 3px;
 }
+/* Unit 4.2: Flexbox header and navigation */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  background: #1d3557;
+  color: white;
+  text-align: left;
+}
+
+.site-heading h1,
+.site-heading p {
+  margin: 0;
+  color: inherit;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+header nav a {
+  color: white;
+}
+
+header nav a:hover {
+  color: #d4f4f0;
+  text-decoration: underline;
+}
+
+header nav a:focus-visible {
+  outline-color: white;
+}
+
+/* Two equal columns on wider screens */
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+main > section {
+  margin-bottom: 0;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 1rem auto;
+  }
+}
