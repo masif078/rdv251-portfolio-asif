@@ -14,29 +14,68 @@ body {
   margin: 0;
 }
 
-header,
-footer {
-  padding: 1.25rem 1rem;
-  text-align: center;
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  background: #1d3557;
+  color: white;
+  border-bottom: 1px solid #d5e0ea;
+  text-align: left;
 }
 
-header {
-  background: #fff;
-  border-bottom: 1px solid #d5e0ea;
+.site-heading h1,
+.site-heading p {
+  margin: 0;
+  color: inherit;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 0.4rem 0.65rem;
+  font-weight: 600;
+  color: white;
+}
+
+header nav a:hover {
+  color: #d4f4f0;
+  text-decoration: underline;
+}
+
+header nav a:focus-visible {
+  outline-color: white;
 }
 
 main {
-  max-width: 800px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 2rem auto;
   padding: 1.25rem 1rem;
 }
 
 main > section {
-  margin-bottom: 1rem;
   padding: 1.25rem;
   background: #fff;
   border: 1px solid #d5e0ea;
   border-radius: 12px;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+  text-align: center;
 }
 
 /* Headings, links, and images */
@@ -54,12 +93,6 @@ h2 {
 
 p {
   margin: 0 0 1rem;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0.4rem 0.65rem;
-  font-weight: 600;
 }
 
 a {
@@ -133,63 +166,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Unit 4.2: Flexbox header and navigation */
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem clamp(1rem, 5vw, 3rem);
-  background: #1d3557;
-  color: white;
-  text-align: left;
-}
-
-.site-heading h1,
-.site-heading p {
-  margin: 0;
-  color: inherit;
-}
-
-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-header nav a {
-  color: white;
-}
-
-header nav a:hover {
-  color: #d4f4f0;
-  text-decoration: underline;
-}
-
-header nav a:focus-visible {
-  outline-color: white;
-}
-
-/* Two equal columns on wider screens */
-main {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 1.5rem;
-  max-width: 900px;
-  margin: 2rem auto;
-}
-
-main > section {
-  margin-bottom: 0;
-}
-
-footer {
-  display: flex;
-  justify-content: center;
-}
-
-/* Mobile layout and contact button */
+/* Phone spacing, navigation, and contact button */
 @media (max-width: 600px) {
   header {
     flex-direction: column;
@@ -197,7 +174,6 @@ footer {
   }
 
   main {
-    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin: 1rem auto;
   }
@@ -205,5 +181,12 @@ footer {
   form button {
     width: 100%;
     min-height: 44px;
+  }
+}
+
+/* Two equal columns when there is enough room */
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
